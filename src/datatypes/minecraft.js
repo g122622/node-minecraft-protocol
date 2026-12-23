@@ -14,7 +14,8 @@ module.exports = {
   entityMetadataLoop: [readEntityMetadata, writeEntityMetadata, sizeOfEntityMetadata],
   topBitSetTerminatedArray: [readTopBitSetTerminatedArray, writeTopBitSetTerminatedArray, sizeOfTopBitSetTerminatedArray],
   lpVec3: [readLpVec3, writeLpVec3, sizeOfLpVec3],
-  entityDelta: [readEntityDelta, writeEntityDelta, sizeOfEntityDelta]
+  entityDelta: [readEntityDelta, writeEntityDelta, sizeOfEntityDelta],
+  nullableVarInt: [readNullableVarInt, writeNullableVarInt, sizeOfNullableVarInt]
 }
 const PartialReadError = require('protodef').utils.PartialReadError
 
@@ -122,6 +123,20 @@ function writeVarLong (value, buffer, offset) {
 
 function sizeOfVarLong (value) {
   return sizeOfVarInt(value)
+}
+
+// ByteBufCodecs.OPTIONAL_VAR_INT: 0 encodes absent, n > 0 encodes value n - 1.
+function readNullableVarInt (buffer, offset) {
+  const { value, size } = readVarInt(buffer, offset)
+  return { value: value === 0 ? null : value - 1, size }
+}
+
+function writeNullableVarInt (value, buffer, offset) {
+  return writeVarInt(value == null ? 0 : value + 1, buffer, offset)
+}
+
+function sizeOfNullableVarInt (value) {
+  return sizeOfVarInt(value == null ? 0 : value + 1)
 }
 
 function readUUID (buffer, offset) {

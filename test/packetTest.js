@@ -365,7 +365,7 @@ const values = {
       1191958278
     ],
     gamemode: 'survival',
-    previousGamemode: 255,
+    previousGamemode: null,
     isDebug: false,
     isFlat: false,
     portalCooldown: 0
@@ -403,6 +403,7 @@ const values = {
     }]
   },
   optvarint: 1,
+  nullableVarInt: 1,
   chat_session: {
     uuid: '00112233-4455-6677-8899-aabbccddeeff',
     publicKey: {
